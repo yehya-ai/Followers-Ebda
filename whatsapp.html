@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>إبداع ميديا | واتساب</title>
+  <meta name="description" content="إبداع ميديا لخدمات متابعين إنستغرام وفيسبوك ولايكات ومشاهدات إنستغرام عبر واتساب.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .payment-dropdown-trigger{
+      width:100%;
+      min-height:74px;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:22px;
+      background:rgba(8,10,18,.56);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:12px 16px;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+      font-family:inherit;
+      font-weight:900;
+      margin-top:10px;
+    }
+    .payment-selected-info{display:flex;align-items:center;gap:14px;min-width:0;}
+    .payment-selected-info img{width:46px;height:46px;border-radius:14px;object-fit:cover;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.20);}
+    .payment-selected-info b{font-size:1.03rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .payment-dropdown-trigger i{transition:.22s ease;color:#cdd5ee;}
+    .payment-dropdown-trigger.open i{transform:rotate(180deg);color:#16d5ff;}
+    .payment-dropdown-list{display:none;margin-top:10px;}
+    .payment-dropdown-list.show{display:block;animation:paymentDrop .22s ease both;}
+    @keyframes paymentDrop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+    @media(max-width:575px){
+      .payment-dropdown-trigger{min-height:66px;border-radius:20px;padding:11px 13px;}
+      .payment-selected-info img{width:40px;height:40px;border-radius:12px;}
+      .payment-selected-info b{font-size:.94rem;}
+    }
+  </style>
+</head>
+<body class="whatsapp-page">
+  <div class="bg-orb orb-one"></div>
+  <div class="bg-orb orb-two"></div>
+  <header class="floating-header">
+    <nav class="top-nav">
+      <a class="brand" href="index.html" aria-label="إبداع ميديا">
+        <img src="logo.webp" alt="إبداع ميديا">
+        <span>إبداع ميديا</span>
+      </a>
+      <div class="desktop-nav">
+        <a class="" href="index.html">الرئيسية</a>
+        <a class="" href="services.html">الخدمات</a>
+        <a class="active" href="whatsapp.html">واتساب</a>
+      </div>
+      <button class="menu-btn" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu" aria-label="فتح القائمة"><i class="fa-solid fa-bars"></i></button>
+    </nav>
+    <div class="collapse mobile-menu" id="mobileMenu">
+      <a class="" href="index.html">الرئيسية</a>
+      <a class="" href="services.html">الخدمات</a>
+      <a class="active" href="whatsapp.html">واتساب</a>
+    </div>
+  </header>
+
+  <main class="main inner-main">
+    <section class="container-xl page-title reveal">
+      <span class="pill"><i class="fa-brands fa-whatsapp"></i> إرسال الطلب</span>
+      <h1>اطلب عبر واتساب</h1>
+      <p>اختر الخدمة، ضع الرابط والكمية، وسيتم حساب السعر تلقائياً بالشيكل.</p>
+    </section>
+    <section class="container-xl order-section reveal">
+      <form id="waForm" class="order-form">
+        <label>الخدمة</label>
+        <select id="waService" class="form-control" required>
+          <option>متابعين إنستغرام</option>
+          <option>متابعين فيسبوك</option>
+          <option>لايكات إنستغرام</option>
+          <option>مشاهدات إنستغرام</option>
+        </select>
+        <label>الرابط</label>
+        <input id="waLink" class="form-control" type="url" placeholder="ضع رابط الحساب أو المنشور" required>
+        <label>الكمية</label>
+        <input id="waQty" class="form-control" type="number" min="100" step="100" placeholder="مثال: 1000" required>
+        <div class="price-summary">
+          <div><span>سعر كل 1000</span><strong id="waUnitPrice">10 ₪</strong></div>
+          <div><span>الإجمالي</span><strong id="waTotalPrice">0 ₪</strong></div>
+        </div>
+
+        <div class="payment-select-block">
+          <div class="payment-title-row">
+            <span>اختر طريقة الدفع</span>
+            <small>اختيارك سيظهر تلقائياً داخل رسالة واتساب</small>
+          </div>
+          <button class="payment-dropdown-trigger" id="paymentDropdownTrigger" type="button" aria-expanded="false" aria-controls="paymentOptionsList">
+            <span class="payment-selected-info">
+              <img id="selectedPaymentIcon" src="bank-palestine.png" alt="بنك فلسطين">
+              <b id="selectedPaymentText">بنك فلسطين</b>
+            </span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+
+          <div class="payment-options-list payment-dropdown-list" id="paymentOptionsList" role="radiogroup" aria-label="طريقة الدفع">
+            <label class="payment-option-row">
+              <input type="radio" name="paymentMethod" value="بنك فلسطين" data-icon="bank-palestine.png" checked>
+              <span class="radio-dot" aria-hidden="true"></span>
+              <img src="bank-palestine.png" alt="بنك فلسطين">
+              <b>بنك فلسطين</b>
+            </label>
+            <label class="payment-option-row">
+              <input type="radio" name="paymentMethod" value="محفظة بال بي" data-icon="palpay.png">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <img src="palpay.png" alt="محفظة بال بي">
+              <b>محفظة بال بي</b>
+            </label>
+            <label class="payment-option-row">
+              <input type="radio" name="paymentMethod" value="محفظة جوال بي" data-icon="jawwal-pay.png">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <img src="jawwal-pay.png" alt="محفظة جوال بي">
+              <b>محفظة جوال بي</b>
+            </label>
+            <label class="payment-option-row">
+              <input type="radio" name="paymentMethod" value="محفظة مال تشات" data-icon="maalchat.png">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <img src="maalchat.png" alt="محفظة مال تشات">
+              <b>محفظة مال تشات</b>
+            </label>
+          </div>
+        </div>
+
+        <button class="whatsapp-submit" type="submit"><i class="fa-brands fa-whatsapp"></i> إرسال الطلب على واتساب</button>
+      </form>
+      <aside class="notes-card clean-notes">
+        <div class="notes-head">
+          <span class="notes-icon"><i class="fa-solid fa-circle-info"></i></span>
+          <div>
+            <h2>ملاحظات قبل الطلب</h2>
+            <p>ملاحظات مهمة لضمان تنفيذ الطلب بدون تأخير.</p>
+          </div>
+        </div>
+
+        <div class="notes-list">
+          <div class="note-item">
+            <i class="fa-solid fa-check"></i>
+            <span>يفضل أن يكون الحساب أو المنشور عام <b>Public</b>.</span>
+          </div>
+          <div class="note-item">
+            <i class="fa-solid fa-check"></i>
+            <span>يتم تأكيد السعر والدفع يدوياً قبل التنفيذ.</span>
+          </div>
+        </div>
+
+      </aside>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="القائمة السفلية">
+    <a class="bottom-link " href="index.html" aria-label="الرئيسية"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+    <a class="bottom-link " href="services.html" aria-label="الخدمات"><i class="fa-solid fa-layer-group"></i><span>الخدمات</span></a>
+    <a class="bottom-link whatsapp active" href="whatsapp.html" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i><span>واتساب</span></a>
+  </nav>
+  <footer class="footer-note">© 2026 إبداع ميديا — خدمات سوشيال ميديا عبر واتساب</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="main.js"></script>
+
+  <script>
+    (function(){
+      const trigger = document.getElementById('paymentDropdownTrigger');
+      const list = document.getElementById('paymentOptionsList');
+      const selectedText = document.getElementById('selectedPaymentText');
+      const selectedIcon = document.getElementById('selectedPaymentIcon');
+      if(!trigger || !list) return;
+
+      function closePaymentList(){
+        list.classList.remove('show');
+        trigger.classList.remove('open');
+        trigger.setAttribute('aria-expanded','false');
+      }
+      function openPaymentList(){
+        list.classList.add('show');
+        trigger.classList.add('open');
+        trigger.setAttribute('aria-expanded','true');
+      }
+      trigger.addEventListener('click', function(){
+        list.classList.contains('show') ? closePaymentList() : openPaymentList();
+      });
+      document.querySelectorAll('input[name="paymentMethod"]').forEach(function(input){
+        input.addEventListener('change', function(){
+          if(selectedText) selectedText.textContent = input.value;
+          if(selectedIcon){
+            selectedIcon.src = input.dataset.icon || selectedIcon.src;
+            selectedIcon.alt = input.value;
+          }
+          closePaymentList();
+        });
+      });
+      document.addEventListener('click', function(e){
+        if(!trigger.contains(e.target) && !list.contains(e.target)) closePaymentList();
+      });
+    })();
+  </script>
+</body>
+</html>
